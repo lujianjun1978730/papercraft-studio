@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>立体纸艺演示</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background: linear-gradient(180deg, #fdeeda, #fbd9a8);
+    font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    overflow:hidden; padding:24px 12px;
+  }
+  .舞台 {
+    position:relative; width:min(960px, 96vw); aspect-ratio: 960/600;
+    border-radius:18px; overflow:hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.28), 0 4px 14px rgba(0,0,0,.18);
+    background: linear-gradient(180deg, #fdeeda, #fbd9a8);
+    perspective: 1200px;
+  }
+  /* 纸张纹理：用内嵌 SVG 噪点叠加，不引用外部资源 */
+  .舞台::after {
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.16; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+  .layer {
+    position:absolute; inset:0; will-change:transform;
+    filter: drop-shadow(0 -6px 6px rgba(0,0,0,.18));
+    transform-origin: 50% 100%;
+    animation: 展开入场 .9s cubic-bezier(.2,.9,.3,1.2) both;
+    cursor:pointer;
+  }
+  .layer svg { width:100%; height:100%; display:block; }
+  @keyframes 展开入场 {
+    from { transform: rotateX(72deg) translateY(38px); opacity:0; }
+    to   { transform: rotateX(0deg) translateY(0); opacity:1; }
+  }
+  .layer.弹跳 { animation: 纸片弹跳 .5s ease; }
+  @keyframes 纸片弹跳 {
+    0% { margin-top:0; } 35% { margin-top:-16px; } 70% { margin-top:5px; } 100% { margin-top:0; }
+  }
+  .标题区 { text-align:center; margin-bottom:18px; color:#5b3a1e; z-index:5; }
+  .标题区 h1 { font-size:clamp(28px,5vw,46px); letter-spacing:.14em; font-weight:700; }
+  .标题区 p { margin-top:8px; font-size:clamp(13px,2vw,17px); opacity:.82; letter-spacing:.06em; }
+  .提示 { margin-top:16px; font-size:13px; color:#5b3a1e; opacity:.65; letter-spacing:.05em; }
+  .粒子 { position:absolute; top:-12px; border-radius:50%; pointer-events:none; opacity:.85;
+    animation: 飘落 linear forwards; }
+  @keyframes 飘落 { to { transform: translateY(640px) translateX(30px) rotate(300deg); opacity:.1; } }
+  @media (max-width:640px) { .提示 { font-size:12px; } }
+</style>
+</head>
+<body>
+  <div class="标题区"><h1>立体纸艺演示</h1><p>纯代码生成的立体书效果，无需生图模型</p></div>
+  <div class="舞台" id="舞台">
+    <div class="layer" data-层号="0" style="animation-delay:0.00s"><svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMax slice"><g fill="#fff3d6" opacity="0.95"><ellipse cx="180" cy="110" rx="70" ry="26"/><ellipse cx="142" cy="116" rx="42" ry="20"/><ellipse cx="220" cy="116" rx="46" ry="21"/><rect x="112" y="110" width="136" height="24"/></g><g fill="#fff3d6" opacity="0.95"><ellipse cx="760" cy="80" rx="56" ry="21"/><ellipse cx="730" cy="85" rx="34" ry="16"/><ellipse cx="792" cy="85" rx="37" ry="17"/><rect x="706" y="80" width="109" height="19"/></g><circle cx="820" cy="100" r="38" fill="#fff3d6"/><path d="M0.0,277.8 L16.0,278.2 L32.0,276.8 L48.0,280.9 L64.0,287.5 L80.0,293.4 L96.0,303.3 L112.0,316.4 L128.0,316.5 L144.0,313.7 L160.0,309.5 L176.0,292.9 L192.0,279.8 L208.0,263.7 L224.0,254.8 L240.0,247.5 L256.0,251.5 L272.0,257.6 L288.0,261.6 L304.0,267.8 L320.0,269.5 L336.0,265.1 L352.0,266.5 L368.0,263.1 L384.0,261.6 L400.0,264.4 L416.0,278.5 L432.0,288.7 L448.0,303.6 L464.0,315.9 L480.0,321.4 L496.0,322.7 L512.0,313.1 L528.0,304.3 L544.0,288.8 L560.0,279.4 L576.0,270.1 L592.0,261.0 L608.0,261.1 L624.0,263.9 L640.0,270.9 L656.0,268.4 L672.0,267.1 L688.0,260.1 L704.0,255.1 L720.0,249.5 L736.0,248.2 L752.0,254.0 L768.0,263.8 L784.0,279.7 L800.0,293.7 L816.0,308.7 L832.0,317.1 L848.0,320.6 L864.0,315.2 L880.0,304.1 L896.0,298.3 L912.0,289.8 L928.0,283.2 L944.0,278.7 L960.0,279.9 L960,600 L0,600 Z" fill="#f6c98f"/><g fill="#f6c98f"><polygon points="283,239 259,288 307,288"/><polygon points="283,264 253,315 313,315"/><rect x="279" y="312" width="8" height="16"/></g><g fill="#f6c98f"><polygon points="597,268 580,301 614,301"/><polygon points="597,285 577,319 617,319"/><rect x="593" y="317" width="8" height="11"/></g></svg></div>
+    <div class="layer" data-层号="1" style="animation-delay:0.14s"><svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMax slice"><path d="M0.0,313.2 L16.0,316.8 L32.0,325.0 L48.0,333.9 L64.0,336.3 L80.0,341.6 L96.0,343.4 L112.0,341.8 L128.0,339.0 L144.0,338.2 L160.0,344.7 L176.0,356.8 L192.0,361.9 L208.0,373.0 L224.0,383.3 L240.0,381.4 L256.0,375.0 L272.0,365.4 L288.0,355.5 L304.0,338.4 L320.0,327.9 L336.0,322.4 L352.0,321.9 L368.0,322.4 L384.0,324.3 L400.0,331.5 L416.0,330.3 L432.0,330.0 L448.0,327.7 L464.0,327.3 L480.0,323.3 L496.0,327.9 L512.0,331.4 L528.0,342.1 L544.0,354.6 L560.0,371.3 L576.0,381.5 L592.0,381.4 L608.0,379.0 L624.0,369.9 L640.0,362.6 L656.0,349.0 L672.0,338.6 L688.0,336.0 L704.0,333.9 L720.0,334.1 L736.0,334.3 L752.0,337.9 L768.0,335.5 L784.0,329.8 L800.0,321.5 L816.0,319.6 L832.0,315.6 L848.0,315.6 L864.0,324.1 L880.0,333.0 L896.0,345.8 L912.0,358.5 L928.0,372.4 L944.0,377.7 L960.0,377.3 L960,600 L0,600 Z" fill="#eda96b"/><g fill="#eda96b"><polygon points="780,296 754,348 806,348"/><polygon points="780,323 748,377 812,377"/><rect x="776" y="374" width="8" height="17"/></g><g fill="#eda96b"><polygon points="845,290 817,346 873,346"/><polygon points="845,318 811,376 879,376"/><rect x="841" y="373" width="8" height="18"/></g><g fill="#eda96b"><polygon points="194,323 175,360 213,360"/><polygon points="194,342 171,381 217,381"/><rect x="190" y="379" width="8" height="12"/></g><g fill="#eda96b"><polygon points="730,299 705,350 755,350"/><polygon points="730,325 699,377 761,377"/><rect x="726" y="374" width="8" height="17"/></g></svg></div>
+    <div class="layer" data-层号="2" style="animation-delay:0.28s"><svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMax slice"><path d="M0.0,438.4 L16.0,426.4 L32.0,417.4 L48.0,405.2 L64.0,393.2 L80.0,383.1 L96.0,380.8 L112.0,381.1 L128.0,387.4 L144.0,391.5 L160.0,400.7 L176.0,403.5 L192.0,402.1 L208.0,401.3 L224.0,401.9 L240.0,400.4 L256.0,407.1 L272.0,414.5 L288.0,423.6 L304.0,429.7 L320.0,438.2 L336.0,443.9 L352.0,443.1 L368.0,438.4 L384.0,428.3 L400.0,414.2 L416.0,403.3 L432.0,394.8 L448.0,387.8 L464.0,391.1 L480.0,392.0 L496.0,396.6 L512.0,396.0 L528.0,399.3 L544.0,397.9 L560.0,388.8 L576.0,388.7 L592.0,385.3 L608.0,391.5 L624.0,399.0 L640.0,415.1 L656.0,427.1 L672.0,439.0 L688.0,441.7 L704.0,445.8 L720.0,441.4 L736.0,431.9 L752.0,424.4 L768.0,413.5 L784.0,405.1 L800.0,404.8 L816.0,403.4 L832.0,403.3 L848.0,406.5 L864.0,401.6 L880.0,399.7 L896.0,393.6 L912.0,382.9 L928.0,381.0 L944.0,375.8 L960.0,382.4 L960,600 L0,600 Z" fill="#dd8a4e"/><g fill="#dd8a4e"><polygon points="738,364 713,414 763,414"/><polygon points="738,389 707,440 769,440"/><rect x="734" y="438" width="8" height="16"/></g><g fill="#dd8a4e"><polygon points="133,363 108,413 158,413"/><polygon points="133,388 102,440 164,440"/><rect x="129" y="438" width="8" height="16"/></g><g fill="#dd8a4e"><polygon points="721,349 692,407 750,407"/><polygon points="721,378 685,438 757,438"/><rect x="717" y="435" width="8" height="19"/></g><g fill="#dd8a4e"><polygon points="804,349 775,407 833,407"/><polygon points="804,378 768,438 840,438"/><rect x="800" y="435" width="8" height="19"/></g><g fill="#dd8a4e"><polygon points="689,370 666,416 712,416"/><polygon points="689,394 660,441 718,441"/><rect x="685" y="439" width="8" height="15"/></g><g fill="#dd8a4e"><polygon points="76,362 51,413 101,413"/><polygon points="76,388 45,440 107,440"/><rect x="72" y="437" width="8" height="17"/></g></svg></div>
+    <div class="layer" data-层号="3" style="animation-delay:0.42s"><svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMax slice"><path d="M0.0,478.0 L16.0,476.9 L32.0,485.7 L48.0,493.0 L64.0,503.0 L80.0,503.9 L96.0,504.2 L112.0,499.7 L128.0,489.0 L144.0,480.2 L160.0,468.0 L176.0,457.6 L192.0,448.2 L208.0,453.1 L224.0,453.4 L240.0,458.7 L256.0,463.2 L272.0,466.3 L288.0,469.5 L304.0,464.1 L320.0,461.3 L336.0,465.6 L352.0,463.1 L368.0,468.8 L384.0,478.6 L400.0,491.8 L416.0,498.5 L432.0,503.2 L448.0,506.7 L464.0,503.2 L480.0,494.1 L496.0,488.9 L512.0,477.2 L528.0,464.9 L544.0,460.3 L560.0,463.2 L576.0,462.9 L592.0,463.8 L608.0,466.3 L624.0,468.3 L640.0,460.9 L656.0,458.9 L672.0,450.9 L688.0,451.6 L704.0,451.7 L720.0,458.5 L736.0,468.7 L752.0,481.0 L768.0,495.4 L784.0,501.0 L800.0,503.0 L816.0,506.9 L832.0,502.0 L848.0,493.6 L864.0,482.1 L880.0,476.0 L896.0,474.9 L912.0,470.0 L928.0,470.9 L944.0,474.5 L960.0,472.0 L960,600 L0,600 Z" fill="#c46a36"/><g fill="#c46a36"><polygon points="180,437 158,481 202,481"/><polygon points="180,459 153,505 207,505"/><rect x="176" y="503" width="8" height="14"/></g><g fill="#c46a36"><polygon points="609,446 589,485 629,485"/><polygon points="609,466 585,506 633,506"/><rect x="605" y="504" width="8" height="13"/></g><g fill="#c46a36"><polygon points="534,409 504,468 564,468"/><polygon points="534,439 497,501 571,501"/><rect x="530" y="498" width="8" height="19"/></g><g fill="#c46a36"><polygon points="539,441 518,483 560,483"/><polygon points="539,462 513,506 565,506"/><rect x="535" y="503" width="8" height="14"/></g><g fill="#c46a36"><polygon points="264,437 242,481 286,481"/><polygon points="264,459 237,505 291,505"/><rect x="260" y="503" width="8" height="14"/></g><g fill="#c46a36"><polygon points="377,429 353,477 401,477"/><polygon points="377,454 347,504 407,504"/><rect x="373" y="501" width="8" height="16"/></g><g fill="#c46a36"><polygon points="788,441 767,483 809,483"/><polygon points="788,462 762,506 814,506"/><rect x="784" y="503" width="8" height="14"/></g><g fill="#c46a36"><polygon points="253,419 226,473 280,473"/><polygon points="253,446 220,502 286,502"/><rect x="249" y="499" width="8" height="18"/></g></svg></div>
+    <div class="layer" data-层号="4" style="animation-delay:0.56s"><svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMax slice"><path d="M0.0,526.4 L16.0,534.2 L32.0,534.4 L48.0,541.5 L64.0,539.9 L80.0,539.9 L96.0,535.6 L112.0,537.8 L128.0,542.3 L144.0,550.6 L160.0,557.5 L176.0,567.6 L192.0,568.3 L208.0,568.9 L224.0,562.0 L240.0,549.6 L256.0,537.4 L272.0,528.6 L288.0,519.9 L304.0,520.7 L320.0,518.8 L336.0,521.8 L352.0,530.1 L368.0,530.3 L384.0,534.1 L400.0,533.0 L416.0,528.7 L432.0,524.3 L448.0,524.0 L464.0,528.3 L480.0,538.4 L496.0,546.7 L512.0,555.6 L528.0,562.3 L544.0,569.0 L560.0,569.2 L576.0,562.5 L592.0,555.5 L608.0,546.3 L624.0,538.5 L640.0,532.9 L656.0,530.6 L672.0,532.4 L688.0,530.6 L704.0,530.8 L720.0,531.8 L736.0,528.8 L752.0,526.5 L768.0,520.8 L784.0,516.1 L800.0,514.1 L816.0,521.5 L832.0,528.3 L848.0,538.7 L864.0,550.5 L880.0,561.3 L896.0,562.7 L912.0,565.4 L928.0,564.5 L944.0,560.2 L960.0,552.2 L960,600 L0,600 Z" fill="#9c4f24"/><g fill="#9c4f24"><polygon points="371,496 348,542 394,542"/><polygon points="371,520 342,567 400,567"/><rect x="367" y="565" width="8" height="15"/></g><g fill="#9c4f24"><polygon points="674,477 646,534 702,534"/><polygon points="674,506 639,565 709,565"/><rect x="670" y="561" width="8" height="19"/></g><g fill="#9c4f24"><polygon points="48,512 29,549 67,549"/><polygon points="48,531 25,570 71,570"/><rect x="44" y="568" width="8" height="12"/></g><g fill="#9c4f24"><polygon points="198,476 169,533 227,533"/><polygon points="198,505 163,564 233,564"/><rect x="194" y="561" width="8" height="19"/></g><g fill="#9c4f24"><polygon points="814,516 796,551 832,551"/><polygon points="814,534 792,570 836,570"/><rect x="810" y="568" width="8" height="12"/></g><g fill="#9c4f24"><polygon points="309,523 293,554 325,554"/><polygon points="309,539 290,571 328,571"/><rect x="305" y="570" width="8" height="10"/></g><g fill="#9c4f24"><polygon points="244,496 221,542 267,542"/><polygon points="244,520 215,567 273,567"/><rect x="240" y="565" width="8" height="15"/></g><g fill="#9c4f24"><polygon points="96,490 71,540 121,540"/><polygon points="96,515 65,566 127,566"/><rect x="92" y="564" width="8" height="16"/></g><g fill="#9c4f24"><polygon points="238,496 215,542 261,542"/><polygon points="238,520 209,567 267,567"/><rect x="234" y="565" width="8" height="15"/></g><g fill="#9c4f24"><polygon points="64,476 35,533 93,533"/><polygon points="64,505 29,564 99,564"/><rect x="60" y="561" width="8" height="19"/></g><g><rect x="425" y="568" width="110" height="62" fill="#9c4f24"/><polygon points="412,568 480,522 548,568" fill="#9c4f24"/><rect x="508" y="532" width="16" height="34" fill="#9c4f24"/><rect x="464" y="588" width="32" height="42" fill="#fff3d6" opacity="0.9"/><rect x="436" y="584" width="20" height="20" fill="#fff3d6" opacity="0.9"/><rect x="504" y="584" width="20" height="20" fill="#fff3d6" opacity="0.9"/></g></svg></div>
+  </div>
+  <div class="提示">移动鼠标或倾斜手机感受纸片视差 · 点击任意纸片会弹跳 · 由立体纸艺工坊生成</div>
+<script>
+  var 舞台 = document.getElementById('舞台');
+  var 纸片层 = Array.prototype.slice.call(document.querySelectorAll('.layer'));
+  // 视差：越靠前的纸片移动幅度越大，模拟立体书的纵深
+  function 移动视差(nx, ny) {
+    纸片层.forEach(function(层, i) {
+      var 深度 = (i + 1) / 纸片层.length;
+      层.style.translate = (nx * 22 * 深度) + 'px ' + (ny * 10 * 深度) + 'px';
+    });
+  }
+  舞台.addEventListener('mousemove', function(e) {
+    var r = 舞台.getBoundingClientRect();
+    移动视差((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5);
+  });
+  舞台.addEventListener('touchmove', function(e) {
+    var t = e.touches[0]; var r = 舞台.getBoundingClientRect();
+    移动视差((t.clientX - r.left) / r.width - .5, (t.clientY - r.top) / r.height - .5);
+  }, {passive:true});
+  // 点击纸片弹跳
+  纸片层.forEach(function(层) {
+    层.addEventListener('click', function() {
+      层.classList.remove('弹跳'); void 层.offsetWidth; 层.classList.add('弹跳');
+    });
+  });
+  // 飘落小纸屑
+  var 颜色池 = ['#fff3d6', '#ffffff'];
+  setInterval(function() {
+    var p = document.createElement('div'); p.className = '粒子';
+    var s = 4 + Math.random() * 6;
+    p.style.width = s + 'px'; p.style.height = s + 'px';
+    p.style.left = (Math.random() * 100) + '%';
+    p.style.background = 颜色池[Math.floor(Math.random() * 颜色池.length)];
+    p.style.animationDuration = (4 + Math.random() * 4) + 's';
+    舞台.appendChild(p);
+    setTimeout(function() { p.remove(); }, 8500);
+  }, 700);
+</script>
+</body>
+</html>

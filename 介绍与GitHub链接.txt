@@ -1,0 +1,22 @@
+立体纸艺工坊 · 介绍与 GitHub 链接
+================================
+
+感谢购买！这是「立体纸艺工坊」Muse 中文技能。
+
+
+用纯代码生成手工立体书风格的单文件 HTML 页面：多层纸片场景
+（山峦、云朵、松树、小屋、灯塔、楼宇、蘑菇）、纸张纹理与投影、
+展开入场动画、鼠标/触摸视差、点击弹跳、飘落纸屑。无需生图模型，
+产物双击即可在浏览器打开。内置 4 个主题、5 套配色，层数 2～8 可调。
+
+
+https://github.com/lujianjun1978730/papercraft-studio
+仓库内有中英双语 README 与完整安装说明，可在线查看全部源码。
+
+
+1. 把 papercraft-studio 文件夹放到 ~/workspace/custom-skills/ 下，
+确认里面有 SKILL.md，在 Muse 对话里说需求即可触发。
+2. 或直接运行脚本（Python 3.9+，无需安装第三方包）：
+python3 scripts/papercraft.py themes
+python3 scripts/papercraft.py generate --theme 山间小屋 --palette 晨光 --layers 5 --title "我们的旅行" --output 旅行页.html
+3. 先打开 examples/演示-立体纸艺.html 看效果，再看 使用说明.txt。
